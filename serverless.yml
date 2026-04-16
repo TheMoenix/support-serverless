@@ -8,6 +8,8 @@ stages:
     params:
       tableName: "ticket-table-${sls:stage}"
 
+useDotenv: true
+
 provider:
   name: aws
   runtime: nodejs24.x
@@ -29,6 +31,8 @@ provider:
             - Fn::GetAtt: [TicketTable, Arn]
   environment:
     TICKET_TABLE: ${param:tableName}
+    CLICKUP_TOKEN: ${env:CLICKUP_TOKEN}
+    CLICKUP_LIST_ID: ${env:CLICKUP_LIST_ID}
 
 functions:
   createTicket:
