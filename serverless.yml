@@ -6,7 +6,7 @@ service: support-serverless
 stages:
   default:
     params:
-      tableName: "users-table-${sls:stage}"
+      tableName: "ticket-table-${sls:stage}"
 
 provider:
   name: aws
@@ -26,9 +26,9 @@ provider:
             - dynamodb:UpdateItem
             - dynamodb:DeleteItem
           Resource:
-            - Fn::GetAtt: [UsersTable, Arn]
+            - Fn::GetAtt: [TicketTable, Arn]
   environment:
-    USERS_TABLE: ${param:tableName}
+    TICKET_TABLE: ${param:tableName}
 
 functions:
   api:
@@ -38,18 +38,14 @@ functions:
 
 resources:
   Resources:
-    UsersTable:
+    TicketTable:
       Type: AWS::DynamoDB::Table
       Properties:
         AttributeDefinitions:
-          - AttributeName: userId
-            AttributeType: S
-          - AttributeName: email
+          - AttributeName: id
             AttributeType: S
         KeySchema:
-          - AttributeName: userId
+          - AttributeName: id
             KeyType: HASH
-          - AttributeName: email
-            KeyType: RANGE
         BillingMode: PAY_PER_REQUEST
         TableName: ${param:tableName}
