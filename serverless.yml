@@ -41,6 +41,7 @@ provider:
     TICKET_TABLE: ${param:tableName}
     CLICKUP_TOKEN: ${env:CLICKUP_TOKEN}
     CLICKUP_LIST_ID: ${env:CLICKUP_LIST_ID}
+    CLICKUP_TEAM_ID: ${env:CLICKUP_TEAM_ID}
 
 functions:
   createTicket:
