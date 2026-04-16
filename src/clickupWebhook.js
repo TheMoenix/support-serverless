@@ -60,7 +60,7 @@ async function setupWebhook(event) {
     return;
   }
 
-  const webhookUrl = `https://${domain}/tickets/webhook`;
+  const webhookUrl = `https://${domain}/ticket/webhook`;
   console.log(`[setupWebhook] Checking webhook for: ${webhookUrl}`);
 
   const webhooks = await getWebhooks();
