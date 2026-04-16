@@ -5,6 +5,7 @@ const {
   UpdateCommand,
 } = require("@aws-sdk/lib-dynamodb");
 const { randomUUID } = require("crypto");
+const { setupWebhook } = require("./clickupWebhook");
 
 const TICKET_TABLE = process.env.TICKET_TABLE;
 const CLICKUP_TOKEN = process.env.CLICKUP_TOKEN;
@@ -20,6 +21,11 @@ const json = (statusCode, body) => ({
 });
 
 exports.handler = async (event) => {
+  // Ensure our webhook is registered in ClickUp for this deployment
+  await setupWebhook(event).catch((err) =>
+    console.error("[createTicket] Webhook setup error:", err.message),
+  );
+
   const body = JSON.parse(event.body || "{}");
   const { name, email, subject, message } = body;
 
