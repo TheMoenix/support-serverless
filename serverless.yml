@@ -38,19 +38,19 @@ functions:
   createTicket:
     handler: src/createTicket.handler
     events:
-      - httpApi: "post /tickets"
+      - httpApi: "post /ticket"
   getTickets:
     handler: src/getTickets.handler
     events:
-      - httpApi: "get /tickets"
+      - httpApi: "get /ticket"
   getTicketById:
     handler: src/getTicketById.handler
     events:
-      - httpApi: "get /tickets/{id}"
+      - httpApi: "get /ticket/{id}"
   webhook:
     handler: src/webhook.handler
     events:
-      - httpApi: "post /tickets/webhook"
+      - httpApi: "post /ticket/webhook"
 
 resources:
   Resources:
