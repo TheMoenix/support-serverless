@@ -38,11 +38,11 @@ functions:
   createTicket:
     handler: src/createTicket.handler
     events:
-      - httpApi: "post /tickets/"
+      - httpApi: "post /tickets"
   getTickets:
     handler: src/getTickets.handler
     events:
-      - httpApi: "get /tickets/"
+      - httpApi: "get /tickets"
   getTicketById:
     handler: src/getTicketById.handler
     events:
