@@ -10,7 +10,7 @@ stages:
 
 provider:
   name: aws
-  runtime: nodejs20.x
+  runtime: nodejs24.x
   # Uncomment to easily set up a custom domain. Read the docs for more details:
   # https://www.serverless.com/framework/docs/providers/aws/guide/domains
   # domain: api.example.com
@@ -31,10 +31,22 @@ provider:
     TICKET_TABLE: ${param:tableName}
 
 functions:
-  api:
-    handler: handler.handler
+  createTicket:
+    handler: src/createTicket.handler
     events:
-      - httpApi: "*"
+      - httpApi: "post /tickets/"
+  getTickets:
+    handler: src/getTickets.handler
+    events:
+      - httpApi: "get /tickets/"
+  getTicketById:
+    handler: src/getTicketById.handler
+    events:
+      - httpApi: "get /tickets/{id}"
+  webhook:
+    handler: src/webhook.handler
+    events:
+      - httpApi: "post /tickets/webhook"
 
 resources:
   Resources:
